@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rótulos Rojas | Diseño y Fabricación de Anuncios</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        carbon: {
+                            950: '#0a0a0c',
+                            900: '#121216',
+                            800: '#1b1b22',
+                            700: '#272730',
+                        },
+                        impact: {
+                            500: '#ef4444',
+                            600: '#dc2626',
+                            glow: '#ff2a4d',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0a0a0c;
+            color: #f3f4f6;
+            overflow-x: hidden;
+        }
+
+        /* Efectos de neón sutil */
+        .neon-text {
+            text-shadow: 0 0 12px rgba(239, 68, 68, 0.55), 0 0 28px rgba(239, 68, 68, 0.25);
+        }
+
+        .neon-box {
+            box-shadow: 0 0 20px rgba(239, 68, 68, 0.25);
+        }
+
+        .neon-border-hover:hover {
+            border-color: rgba(239, 68, 68, 0.6);
+            box-shadow: 0 10px 30px -10px rgba(239, 68, 68, 0.22);
+        }
+
+        /* Fondo con retícula técnica sutil */
+        .grid-bg {
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* Animación de pulso para botón WhatsApp y detalles neón */
+        @keyframes subtlePulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.5); }
+            50% { box-shadow: 0 0 0 12px rgba(34, 197, 94, 0); }
+        }
+        .whatsapp-pulse {
+            animation: subtlePulse 2.5s infinite;
+        }
+
+        /* Simulación realista de rótulo neón en hero */
+        @keyframes neonFlicker {
+            0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+                opacity: 1;
+                text-shadow: 0 0 8px #fff, 0 0 18px #ef4444, 0 0 32px #ef4444;
+            }
+            20%, 24%, 55% {
+                opacity: 0.78;
+                text-shadow: 0 0 4px #ef4444;
+            }
+        }
+        .neon-flicker {
+            animation: neonFlicker 5s infinite;
+        }
+
+        /* Transición suave para filtrado de portafolio */
+        .portfolio-item {
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-red-600 selection:text-white">
+
+    <!-- 1. ENCABEZADO (NAVBAR) -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-carbon-950/85 backdrop-blur-md border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#inicio" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-500 to-red-700 flex items-center justify-center shadow-lg shadow-red-600/30 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-bolt text-white text-lg"></i>
+                    </div>
+                    <div class="leading-tight">
+                        <span class="font-display font-bold text-xl tracking-wide text-white block">RÓTULOS <span class="text-red-500 neon-text">ROJAS</span></span>
+                        <span class="text-[10px] tracking-[0.2em] uppercase text-gray-400 block">Taller de Anuncios</span>
+                    </div>
+                </a>
+
+                <!-- Enlaces Desktop -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300">
+                    <a href="#inicio" class="hover:text-white hover:text-red-400 transition-colors">Inicio</a>
+                    <a href="#servicios" class="hover:text-white hover:text-red-400 transition-colors">Servicios</a>
+                    <a href="#portafolio" class="hover:text-white hover:text-red-400 transition-colors">Portafolio</a>
+                    <a href="#cotizar" class="hover:text-white hover:text-red-400 transition-colors">Cotizar</a>
+                    <a href="#contacto" class="hover:text-white hover:text-red-400 transition-colors">Contacto</a>
+                </nav>
+
+                <!-- Botón CTA Desktop -->
+                <div class="hidden md:flex items-center gap-3">
+                    <a href="#cotizar" class="px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white text-sm font-semibold transition-all shadow-lg shadow-red-600/25 hover:shadow-red-500/40 flex items-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-sm"></i>
+                        Solicitar Cotización
+                    </a>
+                </div>
+
+                <!-- Botón Menú Móvil -->
+                <button id="mobile-menu-btn" aria-label="Abrir menú" class="md:hidden p-2.5 rounded-xl bg-carbon-800 border border-white/10 text-gray-300 hover:text-white">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menú Móvil Desplegable -->
+        <div id="mobile-menu" class="hidden md:hidden bg-carbon-900 border-b border-white/10 px-4 pt-2 pb-5 space-y-2">
+            <a href="#inicio" class="mobile-link block px-4 py-3 rounded-lg text-gray-200 hover:bg-carbon-800 hover:text-red-400">Inicio</a>
+            <a href="#servicios" class="mobile-link block px-4 py-3 rounded-lg text-gray-200 hover:bg-carbon-800 hover:text-red-400">Servicios</a>
+            <a href="#portafolio" class="mobile-link block px-4 py-3 rounded-lg text-gray-200 hover:bg-carbon-800 hover:text-red-400">Portafolio</a>
+            <a href="#cotizar" class="mobile-link block px-4 py-3 rounded-lg text-gray-200 hover:bg-carbon-800 hover:text-red-400">Cotizar</a>
+            <a href="#contacto" class="mobile-link block px-4 py-3 rounded-lg text-gray-200 hover:bg-carbon-800 hover:text-red-400">Contacto</a>
+            <a href="#cotizar" class="mobile-link mt-2 block text-center px-4 py-3 rounded-xl bg-red-600 text-white font-semibold">Solicitar Cotización</a>
+        </div>
+    </header>
+
+    <!-- 2. SECCIÓN HERO -->
+    <section id="inicio" class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 grid-bg overflow-hidden">
+        <!-- Luces ambientales de fondo -->
+        <div class="absolute top-1/4 -left-32 w-96 h-96 bg-red-600/15 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-0 right-0 w-96 h-96 bg-red-900/15 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- Columna de texto -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-semibold uppercase tracking-wider mb-6">
+                        <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
+                        Rótulos Rojas • Fabricación Directa en Taller
+                    </div>
+
+                    <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.1] mb-6">
+                        Hacemos que tu negocio <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-rose-400 neon-text">brille</span> día y noche.
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-gray-400 max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+                        Diseño, fabricación e instalación de rótulos profesionales, anuncios luminosos, letras 3D corpóreas, vinil decorativo y lonas de gran formato. Acabados de alta durabilidad para que destaques de la competencia.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#cotizar" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-red-600 hover:bg-red-500 text-white font-semibold transition-all neon-box flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-file-invoice-dollar"></i>
+                            Solicitar Cotización
+                        </a>
+                        <a href="#portafolio" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-carbon-800 hover:bg-carbon-700 border border-white/10 text-white font-semibold transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-layer-group text-red-400"></i>
+                            Ver Trabajos
+                        </a>
+                    </div>
+
+                    <!-- Estadísticas rápidas -->
+                    <div class="mt-12 pt-8 border-t border-white/10 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <p class="font-display text-2xl sm:text-3xl font-bold text-white">+10</p>
+                            <p class="text-xs text-gray-400 mt-1">Años de experiencia</p>
+                        </div>
+                        <div>
+                            <p class="font-display text-2xl sm:text-3xl font-bold text-red-500">+850</p>
+                            <p class="text-xs text-gray-400 mt-1">Anuncios instalados</p>
+                        </div>
+                        <div>
+                            <p class="font-display text-2xl sm:text-3xl font-bold text-white">100%</p>
+                            <p class="text-xs text-gray-400 mt-1">Garantía de calidad</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna visual: Simulación de letrero luminoso en 3D -->
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-3xl bg-carbon-900 border border-white/10 p-6 sm:p-8 shadow-2xl overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-red-600/10 via-transparent to-transparent"></div>
+                        
+                        <!-- Maqueta de pared de fachada oscura -->
+                        <div class="relative rounded-2xl bg-carbon-950 border border-white/10 p-8 sm:p-10 flex flex-col items-center justify-center min-h-[280px] shadow-inner">
+                            <div class="absolute top-3 left-3 flex gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-carbon-700"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-carbon-700"></span>
+                            </div>
+                            <span class="text-[10px] tracking-[0.35em] text-gray-500 uppercase mb-3">Fachada Comercial</span>
+                            
+                            <!-- Anuncio Neón simulado -->
+                            <div class="border-2 border-red-500/80 rounded-xl px-6 py-4 shadow-[0_0_25px_rgba(239,68,68,0.4),inset_0_0_15px_rgba(239,68,68,0.2)] mb-4">
+                                <p class="font-display font-bold text-2xl sm:text-3xl tracking-widest text-white neon-flicker text-center">
+                                    ABIERTO
+                                </p>
+                            </div>
+                            <p class="text-xs text-gray-400 tracking-[0.2em] uppercase font-medium">Letras 3D • Neón Flex • Cajas LED</p>
+                        </div>
+
+                        <!-- Etiquetas flotantes -->
+                        <div class="mt-5 grid grid-cols-2 gap-3 text-xs">
+                            <div class="bg-carbon-800/90 border border-white/5 rounded-xl p-3 flex items-center gap-3">
+                                <i class="fa-solid fa-lightbulb text-red-500 text-base"></i>
+                                <div>
+                                    <p class="font-semibold text-white">Bajo Consumo LED</p>
+                                    <p class="text-gray-400">Alta luminosidad</p>
+                                </div>
+                            </div>
+                            <div class="bg-carbon-800/90 border border-white/5 rounded-xl p-3 flex items-center gap-3">
+                                <i class="fa-solid fa-shield-halved text-red-500 text-base"></i>
+                                <div>
+                                    <p class="font-semibold text-white">Uso Exterior</p>
+                                    <p class="text-gray-400">Sol y lluvia</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. SECCIÓN DE SERVICIOS -->
+    <section id="servicios" class="py-20 bg-carbon-900 border-y border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-red-500 font-semibold text-xs uppercase tracking-[0.2em]">Catálogo de Servicios</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Lo que podemos hacer en rótulos</h2>
+                <p class="text-gray-400 mt-3 text-sm sm:text-base">Soluciones visuales a la medida para comercios, oficinas, restaurantes, naves industriales y flotillas. Cada proyecto se cotiza según tus medidas y materiales.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Servicio 1 -->
+                <article class="group bg-carbon-950 border border-white/10 rounded-2xl p-6 transition-all duration-300 neon-border-hover flex flex-col">
+                    <div class="w-14 h-14 rounded-2xl bg-red-500/10 border border-red-500/20 flex items-center justify-center text-red-500 text-2xl mb-5 group-hover:scale-110 group-hover:bg-red-600 group-hover:text-white transition-all">
+                        <i class="fa-regular fa-lightbulb"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-white mb-2">Anuncios Luminosos y Cajas de Luz</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-5 flex-1">
+                        Estructuras metálicas con frente en acrílico o lona translúcida iluminadas con módulos LED de larga duración para visibilidad nocturna total.
+                    </p>
+                    <a href="#cotizar" onclick="selectService('Anuncios Luminosos y Cajas de Luz')" class="inline-flex items-center gap-2 text-sm font-semibold text-red-400 hover:text-red-300">
+                        Solicitar información <i class="fa-solid fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
+                    </a>
+                </article>
+
+                <!-- Servicio 2 -->
+                <article class="group bg-carbon-950 border border-white/10 rounded-2xl p-6 transition-all duration-300 neon-border-hover flex flex-col">
+                    <div class="w-14 h-14 rounded-2xl bg-red-500/10 border border-red-500/20 flex items-center justify-center text-red-500 text-2xl mb-5 group-hover:scale-110 group-hover:bg-red-600 group-hover:text-white transition-all">
+                        <i class="fa-solid fa-cubes"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-white mb-2">Letras 3D y Corpóreas</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-5 flex-1">
+                        Letras de canal en aluminio, acrílico, acero inoxidable o PVC con luz frontal o efecto halo (retroiluminadas) que proyectan una imagen premium.
+                    </p>
+                    <a href="#cotizar" onclick="selectService('Letras 3D y Corpóreas')" class="inline-flex items-center gap-2 text-sm font-semibold text-red-400 hover:text-red-300">
+                        Solicitar información <i class="fa-solid fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
+                    </a>
+                </article>
+
+                <!-- Servicio 3 -->
+                <article class="group bg-carbon-950 border border-white/10 rounded-2xl p-6 transition-all duration-300 neon-border-hover flex flex-col">
+                    <div class="w-14 h-14 rounded-2xl bg-red-500/10 border border-red-500/20 flex items-center justify-center text-red-500 text-2xl mb-5 group-hover:scale-110 group-hover:bg-red-600 group-hover:text-white transition-all">
+                        <i class="fa-solid fa-car-side"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-white mb-2">Rotulación Vehicular y Flotillas</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-5 flex-1">
+                        Rotulación parcial o total para autos, camionetas, vans y unidades de reparto con vinil automotriz de alta durabilidad.
+                    </p>
+                    <a href="#cotizar" onclick="selectService('Rotulación Vehicular y Flotillas')" class="inline-flex items-center gap-2 text-sm font-semibold text-red-400 hover:text-red-300">
+                        Solicitar información <i class="fa-solid fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
+                    </a>
+                </article>
+
+                <!-- Servicio 4 -->
+                <article class="group bg-carbon-950 border border-white/10 rounded-2xl p-6 transition-all duration-300 neon-border-hover flex flex-col">
+                    <div class="w-14 h-14 rounded-2xl bg-red-500/10 border border-red-500/20 flex items-center justify-center text-red-500 text-2xl mb-5 group-hover:scale-110 group-hover:bg-red-600 group-hover:text-white transition-all">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-white mb-2">Vinil Decorativo y Microperforado</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-5 flex-1">
+                        Gráficos adhesivos para vitrinas, escaparates, muros, vinil esmerilado para oficinas y recorte de vinil de precisión.
+                    </p>
+                    <a href="#cotizar" onclick="selectService('Vinil Decorativo y Microperforado')" class="inline-flex items-center gap-2 text-sm font-semibold text-red-400 hover:text-red-300">
+                        Solicitar información <i class="fa-solid fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
+                    </a>
+                </article>
+
+                <!-- Servicio 5 -->
+                <article class="group bg-carbon-950 border border-white/10 rounded-2xl p-6 transition-all duration-300 neon-border-hover flex flex-col">
+                    <div class="w-14 h-14 rounded-2xl bg-red-500/10 border border-red-500/20 flex items-center justify-center text-red-500 text-2xl mb-5 group-hover:scale-110 group-hover:bg-red-600 group-hover:text-white transition-all">
+                        <i class="fa-solid fa-expand"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-white mb-2">Lonas e Impresión Gran Formato</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-5 flex-1">
+                        Lonas front, mesh microperforadas, pendones y anuncios de gran tamaño con impresión vibrante y acabados reforzados.
+                    </p>
+                    <a href="#cotizar" onclick="selectService('Lonas e Impresión Gran Formato')" class="inline-flex items-center gap-2 text-sm font-semibold text-red-400 hover:text-red-300">
+                        Solicitar información <i class="fa-solid fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
+                    </a>
+                </article>
+
+                <!-- Servicio 6 -->
+                <article class="group bg-carbon-950 border border-white/10 rounded-2xl p-6 transition-all duration-300 neon-border-hover flex flex-col">
+                    <div class="w-14 h-14 rounded-2xl bg-red-500/10 border border-red-500/20 flex items-center justify-center text-red-500 text-2xl mb-5 group-hover:scale-110 group-hover:bg-red-600 group-hover:text-white transition-all">
+                        <i class="fa-solid fa-signs-post"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-white mb-2">Señalización Industrial y Comercial</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-5 flex-1">
+                        Señalética de seguridad, rutas de evacuación, protección civil, estacionamientos y directorios para empresas y bodegas.
+                    </p>
+                    <a href="#cotizar" onclick="selectService('Señalización Industrial y Comercial')" class="inline-flex items-center gap-2 text-sm font-semibold text-red-400 hover:text-red-300">
+                        Solicitar información <i class="fa-solid fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
+                    </a>
+                </article>
+
+                <!-- Servicio 7 -->
+                <article class="group bg-carbon-950 border border-white/10 rounded-2xl p-6 transition-all duration-300 neon-border-hover flex flex-col">
+                    <div class="w-14 h-14 rounded-2xl bg-red-500/10 border border-red-500/20 flex items-center justify-center text-red-500 text-2xl mb-5 group-hover:scale-110 group-hover:bg-red-600 group-hover:text-white transition-all">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-white mb-2">Letreros Neón Flex</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-5 flex-1">
+                        Diseños personalizados en neón LED flexible sobre base de acrílico transparente o negro para negocios, bares, cafeterías y eventos.
+                    </p>
+                    <a href="#cotizar" onclick="selectService('Letreros Neón Flex')" class="inline-flex items-center gap-2 text-sm font-semibold text-red-400 hover:text-red-300">
+                        Solicitar información <i class="fa-solid fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
+                    </a>
+                </article>
+
+                <!-- Servicio 8 -->
+                <article class="group bg-carbon-950 border border-white/10 rounded-2xl p-6 transition-all duration-300 neon-border-hover flex flex-col">
+                    <div class="w-14 h-14 rounded-2xl bg-red-500/10 border border-red-500/20 flex items-center justify-center text-red-500 text-2xl mb-5 group-hover:scale-110 group-hover:bg-red-600 group-hover:text-white transition-all">
+                        <i class="fa-solid fa-screwdriver-wrench"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-white mb-2">Bastidores y Estructuras Metálicas</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-5 flex-1">
+                        Fabricación, soldadura y montaje de marcos, bastidores para lona, postes, estructuras tipo bandera y anuncios en fachada.
+                    </p>
+                    <a href="#cotizar" onclick="selectService('Bastidores y Estructuras Metálicas')" class="inline-flex items-center gap-2 text-sm font-semibold text-red-400 hover:text-red-300">
+                        Solicitar información <i class="fa-solid fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
+                    </a>
+                </article>
+
+                <!-- Tarjeta CTA Extra -->
+                <article class="bg-gradient-to-br from-red-700 to-red-900 border border-red-500/40 rounded-2xl p-6 flex flex-col justify-between shadow-xl">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-black/25 text-white text-xs font-semibold mb-4">Asesoría Gratis</span>
+                        <h3 class="font-display text-2xl font-bold text-white mb-2">¿Tienes un proyecto especial?</h3>
+                        <p class="text-red-100/90 text-sm leading-relaxed">
+                            Te apoyamos con diseño, visita técnica para toma de medidas e instalación profesional en sitio.
+                        </p>
+                    </div>
+                    <a href="#cotizar" class="mt-6 w-full py-3 rounded-xl bg-white text-red-700 hover:bg-gray-100 font-bold text-sm text-center transition-colors">
+                        Hablar con un asesor
+                    </a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. GALERÍA DE PORTAFOLIO CON FILTROS -->
+    <section id="portafolio" class="py-20 bg-carbon-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="text-red-500 font-semibold text-xs uppercase tracking-[0.2em]">Galería de Trabajos</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Portafolio Destacado</h2>
+                </div>
+
+                <!-- Botones de Filtro -->
+                <div class="flex flex-wrap gap-2" id="portfolio-filters">
+                    <button data-filter="todos" class="filter-btn active px-4 py-2 rounded-xl text-sm font-semibold bg-red-600 text-white transition-all">Todos</button>
+                    <button data-filter="luminosos" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-carbon-800 text-gray-300 hover:bg-carbon-700 transition-all">Luminosos</button>
+                    <button data-filter="letras3d" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-carbon-800 text-gray-300 hover:bg-carbon-700 transition-all">Letras 3D</button>
+                    <button data-filter="vinil" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-carbon-800 text-gray-300 hover:bg-carbon-700 transition-all">Vinil</button>
+                    <button data-filter="lonas" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-carbon-800 text-gray-300 hover:bg-carbon-700 transition-all">Lonas</button>
+                </div>
+            </div>
+
+            <!-- Grid de Portafolio (Ilustraciones estilizadas SVG/CSS) -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="portfolio-grid">
+                
+                <!-- Item 1: Luminosos -->
+                <div class="portfolio-item group rounded-2xl overflow-hidden bg-carbon-900 border border-white/10" data-category="luminosos">
+                    <div class="h-52 relative bg-gradient-to-br from-neutral-900 via-carbon-950 to-red-950/50 flex items-center justify-center p-6 overflow-hidden">
+                        <div class="border-2 border-red-500 rounded-2xl px-6 py-4 shadow-[0_0_25px_rgba(239,68,68,0.5)] bg-black/60 transform group-hover:scale-105 transition-transform">
+                            <p class="font-display text-2xl font-bold tracking-widest text-white neon-text text-center">CAFÉ<br><span class="text-sm tracking-[0.35em] text-red-400">NOCTURNO</span></p>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <span class="text-[11px] font-semibold uppercase tracking-wider text-red-400">Luminosos</span>
+                        <h3 class="font-display font-bold text-lg text-white mt-1">Caja de Luz + Neón Flex</h3>
+                        <p class="text-xs text-gray-400 mt-1">Estructura en herrería negra y frente en acrílico negro con recorte luminoso.</p>
+                    </div>
+                </div>
+
+                <!-- Item 2: Letras 3D -->
+                <div class="portfolio-item group rounded-2xl overflow-hidden bg-carbon-900 border border-white/10" data-category="letras3d">
+                    <div class="h-52 relative bg-gradient-to-tr from-zinc-900 to-zinc-800 flex items-center justify-center p-6 overflow-hidden">
+                        <div class="text-center transform group-hover:scale-105 transition-transform">
+                            <p class="font-display text-4xl font-bold tracking-wider text-white drop-shadow-[0_6px_0_rgba(220,38,38,0.85)]">AURA</p>
+                            <p class="text-[11px] tracking-[0.45em] text-gray-300 mt-2 uppercase drop-shadow-[0_0_8px_rgba(255,255,255,0.6)]">ESTUDIO</p>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <span class="text-[11px] font-semibold uppercase tracking-wider text-red-400">Letras 3D</span>
+                        <h3 class="font-display font-bold text-lg text-white mt-1">Letras Corpóreas con Luz Halo</h3>
+                        <p class="text-xs text-gray-400 mt-1">Aluminio cepillado de 8cm de canto con retroiluminación LED cálida.</p>
+                    </div>
+                </div>
+
+                <!-- Item 3: Vinil -->
+                <div class="portfolio-item group rounded-2xl overflow-hidden bg-carbon-900 border border-white/10" data-category="vinil">
+                    <div class="h-52 relative bg-gradient-to-br from-carbon-800 to-carbon-950 flex items-center justify-center p-6 overflow-hidden">
+                        <svg viewBox="0 0 260 120" class="w-full h-full transform group-hover:scale-105 transition-transform">
+                            <path d="M25,80 L40,42 L135,38 L190,42 L225,65 L230,85 L25,85 Z" fill="#1f2937" stroke="#ef4444" stroke-width="2.5"/>
+                            <path d="M45,50 L130,47 L130,72 L40,72 Z" fill="#ef4444" opacity="0.85"/>
+                            <text x="54" y="64" fill="#ffffff" font-family="Space Grotesk, sans-serif" font-weight="bold" font-size="11" letter-spacing="1">EXPRESS</text>
+                            <circle cx="68" cy="86" r="14" fill="#0a0a0c" stroke="#9ca3af" stroke-width="3"/>
+                            <circle cx="192" cy="86" r="14" fill="#0a0a0c" stroke="#9ca3af" stroke-width="3"/>
+                            <path d="M140,48 L182,48 L206,65 L140,65 Z" fill="#0f172a"/>
+                        </svg>
+                    </div>
+                    <div class="p-5">
+                        <span class="text-[11px] font-semibold uppercase tracking-wider text-red-400">Vinil</span>
+                        <h3 class="font-display font-bold text-lg text-white mt-1">Rotulación de Flotilla Van</h3>
+                        <p class="text-xs text-gray-400 mt-1">Vinil automotriz conformable con laminado UV anti-ralladuras.</p>
+                    </div>
+                </div>
+
+                <!-- Item 4: Lonas -->
+                <div class="portfolio-item group rounded-2xl overflow-hidden bg-carbon-900 border border-white/10" data-category="lonas">
+                    <div class="h-52 relative bg-gradient-to-bl from-red-900/40 via-carbon-900 to-carbon-950 flex items-center justify-center p-6 overflow-hidden">
+                        <div class="w-full max-w-[230px] h-32 rounded-lg border-4 border-gray-700 bg-gradient-to-r from-red-700 to-carbon-900 p-4 flex flex-col justify-between shadow-2xl transform group-hover:scale-105 transition-transform">
+                            <div class="flex justify-between">
+                                <span class="w-2 h-2 rounded-full bg-gray-400"></span>
+                                <span class="w-2 h-2 rounded-full bg-gray-400"></span>
+                            </div>
+                            <div class="text-center">
+                                <p class="font-display font-bold text-white text-lg leading-tight">GRAN APERTURA</p>
+                                <p class="text-[10px] text-red-200 tracking-widest mt-1">DESCUENTOS 20%</p>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="w-2 h-2 rounded-full bg-gray-400"></span>
+                                <span class="w-2 h-2 rounded-full bg-gray-400"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <span class="text-[11px] font-semibold uppercase tracking-wider text-red-400">Lonas</span>
+                        <h3 class="font-display font-bold text-lg text-white mt-1">Lona Tensada con Bastidor</h3>
+                        <p class="text-xs text-gray-400 mt-1">Impresión gran formato 1440 dpi en lona de 13 oz con ojillos reforzados.</p>
+                    </div>
+                </div>
+
+                <!-- Item 5: Luminosos -->
+                <div class="portfolio-item group rounded-2xl overflow-hidden bg-carbon-900 border border-white/10" data-category="luminosos">
+                    <div class="h-52 relative bg-gradient-to-br from-carbon-950 to-red-950/30 flex items-center justify-center p-6 overflow-hidden">
+                        <div class="w-32 h-32 rounded-full border-4 border-red-500 shadow-[0_0_30px_rgba(239,68,68,0.45)] flex items-center justify-center bg-black/70 transform group-hover:scale-105 transition-transform">
+                            <div class="text-center">
+                                <i class="fa-solid fa-dumbbell text-red-500 text-xl mb-1"></i>
+                                <p class="font-display font-bold text-white text-sm tracking-widest">IRON GYM</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <span class="text-[11px] font-semibold uppercase tracking-wider text-red-400">Luminosos</span>
+                        <h3 class="font-display font-bold text-lg text-white mt-1">Bandera Luminosa Doble Vista</h3>
+                        <p class="text-xs text-gray-400 mt-1">Anuncio circular en acrílico termoformado para visibilidad peatonal.</p>
+                    </div>
+                </div>
+
+                <!-- Item 6: Letras 3D -->
+                <div class="portfolio-item group rounded-2xl overflow-hidden bg-carbon-900 border border-white/10" data-category="letras3d">
+                    <div class="h-52 relative bg-gradient-to-tr from-carbon-950 via-zinc-900 to-carbon-800 flex items-center justify-center p-6 overflow-hidden">
+                        <div class="border border-white/10 bg-carbon-950/80 px-6 py-4 rounded-xl transform group-hover:scale-105 transition-transform">
+                            <p class="font-display text-3xl font-bold tracking-widest text-red-500 drop-shadow-[0_4px_0_#7f1d1d]">BISTRO</p>
+                            <div class="h-0.5 w-full bg-gradient-to-r from-transparent via-red-500 to-transparent mt-1"></div>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <span class="text-[11px] font-semibold uppercase tracking-wider text-red-400">Letras 3D</span>
+                        <h3 class="font-display font-bold text-lg text-white mt-1">Letras en Acrílico Espejo</h3>
+                        <p class="text-xs text-gray-400 mt-1">Corte láser de precisión con separadores de acero para recepción.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. FORMULARIO DE SOLICITUD DE COTIZACIÓN POR WHATSAPP -->
+    <section id="cotizar" class="py-20 bg-carbon-900 border-y border-white/5">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-red-500 font-semibold text-xs uppercase tracking-[0.2em]">Presupuesto Personalizado</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Solicita tu Cotización</h2>
+                <p class="text-gray-400 mt-3 text-sm sm:text-base">Cuéntanos qué tipo de rótulo necesitas y las medidas aproximadas. Envíanos los detalles por WhatsApp y te responderemos con tu presupuesto.</p>
+            </div>
+
+            <div class="bg-carbon-950 border border-white/10 rounded-3xl p-6 sm:p-10 shadow-2xl">
+                <form id="quote-form" class="space-y-6">
+                    <div class="grid sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="service-type" class="block text-sm font-medium text-gray-300 mb-2">Tipo de Rótulo o Servicio</label>
+                            <select id="service-type" class="w-full rounded-xl bg-carbon-900 border border-white/15 px-4 py-3 text-white focus:outline-none focus:border-red-500 transition-colors">
+                                <option value="Anuncios Luminosos y Cajas de Luz">Anuncios Luminosos y Cajas de Luz</option>
+                                <option value="Letras 3D y Corpóreas">Letras 3D y Corpóreas</option>
+                                <option value="Rotulación Vehicular y Flotillas">Rotulación Vehicular y Flotillas</option>
+                                <option value="Vinil Decorativo y Microperforado">Vinil Decorativo y Microperforado</option>
+                                <option value="Lonas e Impresión Gran Formato">Lonas e Impresión Gran Formato</option>
+                                <option value="Señalización Industrial y Comercial">Señalización Industrial y Comercial</option>
+                                <option value="Letreros Neón Flex">Letreros Neón Flex</option>
+                                <option value="Bastidores y Estructuras Metálicas">Bastidores y Estructuras Metálicas</option>
+                                <option value="Otro proyecto personalizado">Otro proyecto personalizado</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="approx-size" class="block text-sm font-medium text-gray-300 mb-2">Medidas aproximadas (opcional)</label>
+                            <input type="text" id="approx-size" placeholder="Ej. 2.5m de ancho x 1m de alto" class="w-full rounded-xl bg-carbon-900 border border-white/15 px-4 py-3 text-white focus:outline-none focus:border-red-500">
+                        </div>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="client-name" class="block text-sm font-medium text-gray-300 mb-2">Tu Nombre</label>
+                            <input type="text" id="client-name" required placeholder="Ej. Carlos Mendoza" class="w-full rounded-xl bg-carbon-900 border border-white/15 px-4 py-3 text-white focus:outline-none focus:border-red-500">
+                        </div>
+                        <div>
+                            <label for="client-phone" class="block text-sm font-medium text-gray-300 mb-2">Teléfono / WhatsApp (opcional)</label>
+                            <input type="tel" id="client-phone" placeholder="Ej. 55 1234 5678" class="w-full rounded-xl bg-carbon-900 border border-white/15 px-4 py-3 text-white focus:outline-none focus:border-red-500">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="client-notes" class="block text-sm font-medium text-gray-300 mb-2">Detalles de tu proyecto</label>
+                        <textarea id="client-notes" rows="3" placeholder="Describe colores, texto del anuncio, si requiere instalación en fachada o altura..." class="w-full rounded-xl bg-carbon-900 border border-white/15 px-4 py-3 text-white focus:outline-none focus:border-red-500 resize-none"></textarea>
+                    </div>
+
+                    <div class="pt-2 flex flex-col sm:flex-row gap-4 items-center justify-between">
+                        <p class="text-xs text-gray-400">
+                            <i class="fa-solid fa-circle-info text-red-400 mr-1"></i>
+                            Cada trabajo se cotiza de forma personalizada según medidas y materiales.
+                        </p>
+                        <button type="submit" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold transition-all shadow-lg shadow-emerald-600/25 flex items-center justify-center gap-2 whitespace-nowrap">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                            Enviar por WhatsApp
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Mensaje de confirmación (sin alert()) -->
+                <div id="quote-confirmation" class="hidden mt-6 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-sm flex items-center gap-3">
+                    <i class="fa-solid fa-circle-check text-xl"></i>
+                    <div>
+                        <p class="font-semibold">¡Listo para enviar por WhatsApp!</p>
+                        <p id="confirmation-text" class="text-emerald-200/80 text-xs mt-0.5"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. SECCIÓN DE CONTACTO -->
+    <section id="contacto" class="py-20 bg-carbon-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-red-500 font-semibold text-xs uppercase tracking-[0.2em]">Visítanos</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Contacto y Ubicación</h2>
+                <p class="text-gray-400 mt-3 text-sm sm:text-base">Estamos listos para dar vida a tu próximo anuncio o proyecto de imagen comercial.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Ubicación -->
+                <div class="bg-carbon-900 border border-white/10 rounded-2xl p-6 text-center hover:border-red-500/40 transition-colors flex flex-col items-center">
+                    <div class="w-12 h-12 rounded-xl bg-red-500/10 text-red-500 flex items-center justify-center mx-auto mb-4 text-xl">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-white text-lg mb-2">Dirección del Taller</h3>
+                    <p class="text-gray-400 text-sm mb-4">477 Av. Pantitlán<br>Cdad. Nezahualcóyotl, Estado de México</p>
+                    <a href="https://maps.app.goo.gl/jgaEGW5ZexPuw5pu5" target="_blank" rel="noopener noreferrer" class="mt-auto inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-carbon-800 hover:bg-red-600 border border-white/10 hover:border-red-500 text-xs font-semibold text-white transition-all">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                        Cómo llegar / Ver en Google Maps
+                    </a>
+                </div>
+
+                <!-- Horarios -->
+                <div class="bg-carbon-900 border border-white/10 rounded-2xl p-6 text-center hover:border-red-500/40 transition-colors">
+                    <div class="w-12 h-12 rounded-xl bg-red-500/10 text-red-500 flex items-center justify-center mx-auto mb-4 text-xl">
+                        <i class="fa-regular fa-clock"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-white text-lg mb-2">Horarios de Atención</h3>
+                    <p class="text-gray-400 text-sm">Lunes a Viernes: 9:00 AM - 6:30 PM<br>Sábados: 9:00 AM - 2:00 PM</p>
+                </div>
+
+                <!-- Teléfono -->
+                <div class="bg-carbon-900 border border-white/10 rounded-2xl p-6 text-center hover:border-red-500/40 transition-colors">
+                    <div class="w-12 h-12 rounded-xl bg-red-500/10 text-red-500 flex items-center justify-center mx-auto mb-4 text-xl">
+                        <i class="fa-solid fa-phone"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-white text-lg mb-2">Teléfono Directo</h3>
+                    <p class="text-gray-400 text-sm mb-2">5544618513</p>
+                    <a href="https://wa.me/525544618513" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-semibold text-emerald-400 hover:text-emerald-300">
+                        <i class="fa-brands fa-whatsapp"></i> Enviar mensaje directo
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. PIE DE PÁGINA (FOOTER) -->
+    <footer class="bg-carbon-900 border-t border-white/10 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-400">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-bolt text-red-500"></i>
+                <span class="font-display font-bold text-white">RÓTULOS ROJAS</span>
+            </div>
+            <p class="text-center">© <span id="current-year">2026</span> Rótulos Rojas. Todos los derechos reservados.</p>
+            <div class="flex items-center gap-4 text-lg">
+                <a href="#" aria-label="Facebook" class="hover:text-red-500 transition-colors"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#" aria-label="Instagram" class="hover:text-red-500 transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://wa.me/525544618513?text=Hola%20R%C3%B3tulos%20Rojas,%20me%20interesa%20cotizar%20un%20anuncio" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="hover:text-emerald-400 transition-colors"><i class="fa-brands fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botón Flotante de WhatsApp -->
+    <a href="https://wa.me/525544618513?text=Hola%20R%C3%B3tulos%20Rojas,%20me%20interesa%20cotizar%20un%20r%C3%B3tulo%20o%20anuncio" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white flex items-center justify-center text-3xl shadow-2xl whatsapp-pulse transition-transform hover:scale-110">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- SCRIPTS INTERACTIVOS -->
+    <script>
+        // Año actual en footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Menú móvil
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Filtrado de Portafolio
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Actualizar estado activo de botones
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-red-600', 'text-white');
+                    b.classList.add('bg-carbon-800', 'text-gray-300');
+                });
+                btn.classList.remove('bg-carbon-800', 'text-gray-300');
+                btn.classList.add('bg-red-600', 'text-white');
+
+                const filter = btn.getAttribute('data-filter');
+
+                portfolioItems.forEach(item => {
+                    const category = item.getAttribute('data-category');
+                    if (filter === 'todos' || category === filter) {
+                        item.classList.remove('hidden');
+                    } else {
+                        item.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // Preseleccionar servicio desde las tarjetas
+        const serviceSelect = document.getElementById('service-type');
+        function selectService(value) {
+            serviceSelect.value = value;
+        }
+
+        // Manejo del envío del formulario hacia WhatsApp (sin precios ni alert())
+        const quoteForm = document.getElementById('quote-form');
+        const quoteConfirmation = document.getElementById('quote-confirmation');
+        const confirmationText = document.getElementById('confirmation-text');
+
+        quoteForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const service = serviceSelect.value;
+            const size = document.getElementById('approx-size').value.trim() || 'Por definir';
+            const name = document.getElementById('client-name').value.trim();
+            const phone = document.getElementById('client-phone').value.trim();
+            const notes = document.getElementById('client-notes').value.trim() || 'Sin detalles adicionales';
+
+            let message = `Hola Rótulos Rojas, mi nombre es ${name}. Me interesa solicitar una cotización:\n`;
+            message += `• Servicio: ${service}\n`;
+            message += `• Medidas aproximadas: ${size}\n`;
+            if (phone) {
+                message += `• Teléfono: ${phone}\n`;
+            }
+            message += `• Detalles: ${notes}`;
+
+            const whatsappUrl = `https://wa.me/525544618513?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+
+            confirmationText.textContent = `Gracias ${name}. Se abrió WhatsApp con los detalles de tu solicitud para "${service}".`;
+            quoteConfirmation.classList.remove('hidden');
+            quoteConfirmation.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+    </script>
+</body>
+</html>
